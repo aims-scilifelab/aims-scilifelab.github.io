@@ -19,6 +19,7 @@ face:
   noseWidth: "med"
   mouthWidth: "wide"
   hoverMood: "mad"
+  hoverMoodDelay: 3   # seconds of hovering before he gets mad
 role: "PhD Student"
 category: "phd"
 status: "current"

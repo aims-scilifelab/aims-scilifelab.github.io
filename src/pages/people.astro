@@ -244,7 +244,7 @@ const rosters = [
 
     type Cell = { el: HTMLElement; face: HTMLElement; cfg: any;
                   dx: number; dy: number; surprised: boolean; blink: boolean; key: string;
-                  hovered: boolean; canKey: boolean };
+                  hovered: boolean; canKey: boolean; moodReady: boolean; moodTimer: number };
 
     function render(c: Cell) {
       // Canadian easter egg: ONLY while hovered does the head split and flap.
@@ -258,10 +258,13 @@ const rosters = [
       c.canKey = false;
       // At rest a Canadian behaves like everyone else (gaze, head tilt) but with NO
       // mouth — a solid beard — so nothing "disappears" when the split opens on hover.
-      const cfg = (c.cfg && c.cfg.canadian) ? { ...c.cfg, canadian: false, noMouth: true } : c.cfg;
+      let cfg = (c.cfg && c.cfg.canadian) ? { ...c.cfg, canadian: false, noMouth: true } : c.cfg;
+      // `hoverMoodDelay: <seconds>`: the hover mood only kicks in once the pointer
+      // has stayed on the face that long; until then it's the usual surprised look.
+      if (cfg && cfg.hoverMood && cfg.hoverMoodDelay && !c.moodReady) cfg = { ...cfg, hoverMood: undefined };
       // While a hover mood is showing, don't redraw on pointer moves or blinks, so
       // its pose (and any animation, e.g. dancing) isn't restarted.
-      const key = (c.surprised && c.cfg && c.cfg.hoverMood) ? 'mood'
+      const key = (c.surprised && cfg && cfg.hoverMood) ? 'mood'
         : `${c.dx},${c.dy},${c.surprised ? 1 : 0},${c.blink ? 1 : 0}`;
       if (key === c.key) return;
       c.key = key;
@@ -273,7 +276,7 @@ const rosters = [
       let cfg: any;
       try { cfg = el.dataset.face ? JSON.parse(el.dataset.face) : seedToConfig(Number(el.dataset.seed) || 0); }
       catch { cfg = seedToConfig(Number(el.dataset.seed) || 0); }
-      const c: Cell = { el, face, cfg, dx: 0, dy: 0, surprised: false, blink: false, key: '', hovered: false, canKey: false };
+      const c: Cell = { el, face, cfg, dx: 0, dy: 0, surprised: false, blink: false, key: '', hovered: false, canKey: false, moodReady: false, moodTimer: 0 };
       render(c);
       return c;
     });
@@ -317,11 +320,15 @@ const rosters = [
         cells.forEach((c) => {
           c.el.addEventListener('mouseenter', () => {
             if (c.cfg && c.cfg.canadian) { c.hovered = true; render(c); }   // easter egg
-            else { c.surprised = true; render(c); }
+            else {
+              c.surprised = true; render(c);
+              const delay = Number(c.cfg && c.cfg.hoverMood && c.cfg.hoverMoodDelay) || 0;
+              if (delay > 0) c.moodTimer = window.setTimeout(() => { c.moodReady = true; render(c); }, delay * 1000);
+            }
           });
           c.el.addEventListener('mouseleave', () => {
             if (c.cfg && c.cfg.canadian) { c.hovered = false; render(c); }
-            else { c.surprised = false; render(c); }
+            else { clearTimeout(c.moodTimer); c.moodReady = false; c.surprised = false; render(c); }
           });
         });
       }
