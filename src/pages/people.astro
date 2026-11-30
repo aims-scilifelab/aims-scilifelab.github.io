@@ -301,16 +301,26 @@ const rosters = [
       cells.forEach(scheduleBlink);
 
       if (coarse) {
-        // Touch: follow the finger; between touches watch the screen centre on scroll.
+        // Touch: follow the finger. While the page scrolls (momentum after a
+        // flick), everyone looks the way it's scrolling; once it settles they
+        // drift back to the screen centre.
         let raf = 0, tx = innerWidth / 2, ty = innerHeight / 2, touching = false;
+        let lastY = scrollY, settle = 0;
         const track = () => { raf = 0; apply(tx, ty); };
         const kick = () => { if (!raf) raf = requestAnimationFrame(track); };
+        const toCentre = () => { tx = innerWidth / 2; ty = innerHeight / 2; kick(); };
         const onTouch = (e: TouchEvent) => { const t = e.touches[0]; if (!t) return; tx = t.clientX; ty = t.clientY; touching = true; kick(); };
         addEventListener('touchstart', onTouch, { passive: true });
         addEventListener('touchmove', onTouch, { passive: true });
         addEventListener('touchend', () => { touching = false; }, { passive: true });
-        addEventListener('scroll', () => { if (!touching) { tx = innerWidth / 2; ty = innerHeight / 2; kick(); } }, { passive: true });
-        addEventListener('resize', () => { if (!touching) { tx = innerWidth / 2; ty = innerHeight / 2; kick(); } }, { passive: true });
+        addEventListener('scroll', () => {
+          const dy = scrollY - lastY; lastY = scrollY;
+          if (touching || Math.abs(dy) < 2) return;
+          // A point far off-screen in the scroll direction: down when scrolling down.
+          tx = innerWidth / 2; ty = dy > 0 ? innerHeight * 3 : -innerHeight * 2; kick();
+          clearTimeout(settle); settle = setTimeout(toCentre, 350);
+        }, { passive: true });
+        addEventListener('resize', () => { if (!touching) toCentre(); }, { passive: true });
         track();
       } else {
         // Desktop: follow the pointer; hovering a face makes it look surprised.
@@ -332,6 +342,28 @@ const rosters = [
           });
         });
       }
+    }
+
+    if (coarse) {
+      // Touch has no hover, so a tap on a face plays its hover mood (or the
+      // surprised look). Tap again, or tap someone else, to stop; it also ends
+      // by itself after a few seconds.
+      let active: Cell | null = null, timer = 0;
+      const setMood = (c: Cell, on: boolean) => {
+        if (c.cfg && c.cfg.canadian) c.hovered = on; else c.surprised = on;
+        render(c);
+      };
+      const stop = () => { if (active) { setMood(active, false); active = null; } clearTimeout(timer); };
+      cells.forEach((c) => {
+        c.face.style.cursor = 'pointer';
+        c.face.addEventListener('click', () => {
+          const was = active === c;
+          stop();
+          if (was) return;
+          active = c; setMood(c, true);
+          timer = setTimeout(stop, 4000);
+        });
+      });
     }
   }
 </script>
