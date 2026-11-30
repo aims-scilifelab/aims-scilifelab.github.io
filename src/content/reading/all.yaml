@@ -8,6 +8,15 @@
 # =========================================================================
 
 sessions:
+- date: 2026-11-25
+  tags: []
+  papers:
+  - title: "LEARNING CONTINUOUS PATIENT TRAJECTORIES FROM ELECTRONIC HEALTH RECORDS"
+    authors: "Silas Ruhrberg Estévez, Kara Liu, Christopher Chiu et al."
+    venue: "arXiv"
+    year: 2026
+    url: "https://arxiv.org/pdf/2609.36144"
+    tldr: "Electronic health records provide irregular observations of latent patient states that evolve continuously over time. Recent autoregressive models condition on clinical histories to forecast future events as sequences of discrete observations."
 - date: 2026-11-04
   tags: []
   papers:
@@ -47,7 +56,7 @@ sessions:
     venue: "NeurIPS"
     year: 2025
     url: "https://openreview.net/forum?id=uWj4s7rMnR"
-    tldr: "com/gsunshine/meanflow."
+    tldr: "We propose a principled and effective framework for one-step generative modeling. A welldefined identity between average and instantaneous velocities is derived and used to guide neural network training."
 - date: 2026-09-30
   tags: []
   papers:
@@ -65,22 +74,13 @@ sessions:
     venue: "arXiv"
     year: 2026
     url: "https://arxiv.org/abs/2605.10840"
-    tldr: "50 for two-stage encoders; (3) one set of embeddings serves 34 downstream tasks across three benchmarks, outperforming strong per-task tuned baselines and a pretrained EHR foundation model."
+    tldr: "Joint-embedding predictive architectures (JEPA) learn representations by predicting in latent space, as in computer vision; retaining the action-conditioned predictor at inference turns them into latent world models, enabling planning in robotics (V-JEPA 2-AC)."
 - date: 2026-09-09
   tags: []
   papers:
   - title: "Multimodality as Supervision: Self-Supervised Specialization to the Test Environment via Multimodality"
-    authors: "K. SINGH, Ali Garjani, Rishubh Singh et al."
+    authors: "K. Singh, Ali Garjani, Rishubh Singh et al."
     venue: "ICLR"
     year: 2026
     url: "http://arxiv.org/abs/2607.14721"
     tldr: ", learning to predict one modality from another, is a fundamental mechanism for self-supervision via leveraging multimodality."
-- date: 2026-07-29
-  tags: []
-  papers:
-  - title: "Carré du champ FLOW MATCHING: BETTER QUALITYGENERALISATION TRADEOFF IN GENERATIVE MODELS"
-    authors: "Airin Akter Tania, Md Raihan Khan"
-    venue: "ICLR"
-    year: 2026
-    url: "https://openreview.net/forum?id=psmrKQ5lJe"
-    tldr: "Conditional Flow Matching trains generative models by regressing a network onto the velocity of a prescribed noise-to-data interpolation path."
