@@ -17,6 +17,11 @@
 
 items:
 - year: 2026
+  title: 'Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial'
+  authors: Salim, M., Crippa, A., Azizpour, H., Eklund, M., Smith, K., Strand, F
+  venue: The Lancet
+  url: https://doi.org/10.1016/S0140-6736(26)01728-9
+- year: 2026
   title: Streamlining the Histopathological Workflow in Diabetic Kidney Disease with Artificial Intelligence
   authors: C. Matsoukas, …, K. Smith
   venue: Journal of the American Society of Nephrology

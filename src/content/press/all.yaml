@@ -38,6 +38,13 @@ items:
     topic: "Breast screening (ScreenTrustMRI)"
     people: "Kevin Smith"
     lang: "SV"
+  - date: 2026-11-30
+    outlet: "Karolinska Institutet"
+    headline: "AI identifies high-risk group following a ‘healthy’ mammogram"
+    url: "https://news.ki.se/ai-identifies-high-risk-group-following-a-healthy-mammogram"
+    topic: "Breast screening (ScreenTrustMRI)"
+    people: "Kevin Smith (co-author)"
+    lang: "EN"
 
   # ---- Ovarian ultrasound (Nature Medicine, 2025) — flagship ----
   - date: 2025-04-02
