@@ -30,6 +30,15 @@ featuredOutlets:
   - "SciLifeLab"
 
 items:
+  # ---- ScreenTrustMRI randomized trial results (The Lancet, 2026) ----
+  - date: 2026-12-01
+    outlet: "KTH News"
+    headline: "AI hittar ökad risk för bröstcancer som mammografi missar"
+    url: "https://www.kth.se/om/nyheter/centrala-nyheter/ai-hittar-okad-risk-for-brostcancer-som-mammografi-missar-1.1511699"
+    topic: "Breast screening (ScreenTrustMRI)"
+    people: "Kevin Smith"
+    lang: "SV"
+
   # ---- Ovarian ultrasound (Nature Medicine, 2025) — flagship ----
   - date: 2025-04-02
     outlet: "Tidningen Curie"
