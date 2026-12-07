@@ -56,7 +56,7 @@ sessions:
     venue: "NeurIPS"
     year: 2025
     url: "https://openreview.net/forum?id=uWj4s7rMnR"
-    tldr: "We propose a principled and effective framework for one-step generative modeling. A welldefined identity between average and instantaneous velocities is derived and used to guide neural network training."
+    tldr: "We propose a principled and effective framework for one-step generative modeling. We introduce the notion of average velocity to characterize flow fields, in contrast to instantaneous velocity modeled by Flow Matching methods."
 - date: 2026-09-30
   tags: []
   papers:
@@ -83,4 +83,4 @@ sessions:
     venue: "ICLR"
     year: 2026
     url: "http://arxiv.org/abs/2607.14721"
-    tldr: ", learning to predict one modality from another, is a fundamental mechanism for self-supervision via leveraging multimodality."
+    tldr: ", learning to predict one modality from another, leverages multimodality as a source of self-supervision."
